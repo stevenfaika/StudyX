@@ -6,7 +6,9 @@ require any explicit pool configuration for our single-user workload.
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator
+from pathlib import Path
 
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -23,6 +25,12 @@ settings = get_settings()
 def _build_engine(database_url: str | None = None) -> AsyncEngine:
     """Build an async SQLAlchemy engine for the given URL (or settings default)."""
     url = database_url or settings.DATABASE_URL
+    if url.startswith("sqlite"):
+        # A fresh checkout has no data/ directory (it is gitignored), and SQLite
+        # cannot create missing parent directories itself.
+        database = make_url(url).database
+        if database and database != ":memory:":
+            Path(database).expanduser().parent.mkdir(parents=True, exist_ok=True)
     # SQLite has no native async driver — use aiosqlite as the async wrapper.
     # connect_args={"check_same_thread": False} is only needed for sync sqlite3.
     return create_async_engine(
