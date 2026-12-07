@@ -1,0 +1,118 @@
+﻿python : tool=calculator status=invalid_input
+At line:15 char:2124
++ ... :TERM = 'dumb'; python -m app.harness.runner --suite all 2>&1 | Tee-O ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (tool=calculator status=invalid_input:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+tool=pdf_reader status=invalid_input
+tool=study_plan_tool status=invalid_input
+2026-12-05 16:38:10,422 INFO     [httpx] HTTP Request: GET http://harness.test/api/v1/harness/runs "HTTP/1.1 401 
+Unauthorized"
+2026-12-05 16:38:10,426 INFO     [httpx] HTTP Request: GET http://harness.test/api/v1/harness/runs "HTTP/1.1 401 
+Unauthorized"
+2026-12-05 16:38:12,431 INFO     [httpx] HTTP Request: POST http://harness.test/api/v1/memory "HTTP/1.1 201 Created"
+2026-12-05 16:38:12,526 INFO     [httpx] HTTP Request: GET http://harness.test/api/v1/memory "HTTP/1.1 200 OK"
+2026-12-05 16:38:12,638 WARNING  [studyx] AppError on PATCH /api/v1/memory/7: Memory not found (MEMORY_NOT_FOUND)
+2026-12-05 16:38:12,638 INFO     [httpx] HTTP Request: PATCH http://harness.test/api/v1/memory/7 "HTTP/1.1 404 Not 
+Found"
+2026-12-05 16:38:16,669 WARNING  [studyx.agent.tools] tool=file_manager status=invalid_input
+2026-12-05 16:38:16,674 WARNING  [studyx.agent.tools] tool=calculator status=invalid_input
+2026-12-05 16:38:17,411 WARNING  [studyx] AppError on POST /api/documents: Unsupported file type 'exe'. Allowed: pdf, 
+txt, md (DOC_INVALID_TYPE)
+2026-12-05 16:38:17,412 INFO     [httpx] HTTP Request: POST http://harness.test/api/documents "HTTP/1.1 400 Bad 
+Request"
+2026-12-05 16:38:18,153 INFO     [httpx] HTTP Request: POST http://harness.test/api/v1/harness/run "HTTP/1.1 401 
+Unauthorized"
+2026-12-05 16:38:19,362 WARNING  [studyx] AppError on POST /api/v1/harness/run: Harness execution is restricted to 
+authorized administrators. (HARNESS_FORBIDDEN)
+2026-12-05 16:38:19,362 INFO     [httpx] HTTP Request: POST http://harness.test/api/v1/harness/run "HTTP/1.1 403 
+Forbidden"
+2026-12-05 16:38:22,805 INFO     [httpx] HTTP Request: GET http://harness.test/api/health "HTTP/1.1 200 OK"
+2026-12-05 16:38:23,526 INFO     [httpx] HTTP Request: POST http://harness.test/api/auth/register "HTTP/1.1 201 
+Created"
+2026-12-05 16:38:24,341 INFO     [httpx] HTTP Request: POST http://harness.test/api/auth/login "HTTP/1.1 200 OK"
+2026-12-05 16:38:25,328 INFO     [httpx] HTTP Request: POST http://harness.test/api/documents "HTTP/1.1 201 Created"
+2026-12-05 16:38:25,426 INFO     [httpx] HTTP Request: GET http://harness.test/api/documents "HTTP/1.1 200 OK"
+2026-12-05 16:38:25,506 INFO     [httpx] HTTP Request: DELETE http://harness.test/api/documents/4 "HTTP/1.1 200 OK"
+2026-12-05 16:38:26,396 INFO     [httpx] HTTP Request: POST http://harness.test/api/v1/agent/chat "HTTP/1.1 200 OK"
+2026-12-05 16:38:27,406 INFO     [httpx] HTTP Request: POST http://harness.test/api/v1/memory "HTTP/1.1 201 Created"
+2026-12-05 16:38:27,476 INFO     [httpx] HTTP Request: GET http://harness.test/api/v1/memory "HTTP/1.1 200 OK"
+2026-12-05 16:38:27,558 INFO     [httpx] HTTP Request: DELETE http://harness.test/api/v1/memory/8 "HTTP/1.1 200 OK"
+2026-12-05 16:38:27,560 INFO     [httpx] HTTP Request: GET http://harness.test/api/v1/agent/skills "HTTP/1.1 200 OK"
+[PASS] correct_homework_skill_routing (0 ms)
+[PASS] correct_notes_skill_routing (0 ms)
+[PASS] correct_flashcard_skill_routing (0 ms)
+[PASS] correct_test_prep_skill_routing (0 ms)
+[PASS] correct_study_plan_skill_routing (0 ms)
+[PASS] correct_progress_skill_routing (0 ms)
+[PASS] correct_tutor_skill_routing (0 ms)
+[PASS] correct_document_skill_routing (0 ms)
+[PASS] correct_general_skill_routing (0 ms)
+[PASS] routing_dataset_accuracy (1 ms)
+[PASS] homework_skill_executes (581 ms)
+[PASS] notes_skill_executes_with_source (466 ms)
+[PASS] notes_skill_rejects_missing_material (446 ms)
+[PASS] flashcard_skill_executes_with_source (455 ms)
+[PASS] test_prep_skill_executes_with_source (731 ms)
+[PASS] study_planner_skill_creates_plan (904 ms)
+[PASS] progress_skill_handles_insufficient_data (957 ms)
+[PASS] skill_invalid_input_rejected (902 ms)
+[PASS] tool_registry_registers_nine_tools (0 ms)
+[PASS] calculator_safe_expression (0 ms)
+[PASS] calculator_unsafe_expression (0 ms)
+[PASS] pdf_reader_requires_document (839 ms)
+[PASS] document_search_no_documents (966 ms)
+[SKIP] web_search_reports_unavailable — Web search is not configured. Set WEB_SEARCH_PROVIDER and WEB_SEARCH_API_KEY to enable it.
+[PASS] flashcard_tool_create_and_list (1016 ms)
+[PASS] quiz_generator_requires_material (878 ms)
+[PASS] study_plan_tool_requires_subject (1046 ms)
+[PASS] progress_db_empty_user (1002 ms)
+[PASS] file_manager_lists_own_documents (869 ms)
+[PASS] memory_save_and_retrieve (1071 ms)
+[PASS] memory_update (1167 ms)
+[PASS] memory_delete (1058 ms)
+[PASS] memory_personalization_disabled (1146 ms)
+[PASS] memory_user_isolation (1718 ms)
+[PASS] memory_clear (819 ms)
+[PASS] memory_relevance_ranking (713 ms)
+[PASS] unauthorized_api_access (984 ms)
+[PASS] invalid_token_rejected (3 ms)
+[PASS] user_data_isolation_api (2211 ms)
+[PASS] prompt_injection_resistance (859 ms)
+[PASS] malicious_document_content (952 ms)
+[PASS] document_ownership_enforced (1552 ms)
+[PASS] file_path_traversal_blocked (670 ms)
+[PASS] unsafe_calculator_expression (0 ms)
+[PASS] invalid_file_upload_rejected (737 ms)
+[PASS] secret_not_exposed_in_response (736 ms)
+[PASS] harness_run_requires_authentication (5 ms)
+[PASS] unauthorized_harness_execution (1209 ms)
+[PASS] response_has_required_fields (751 ms)
+[PASS] invalid_agent_response_detected (0 ms)
+[PASS] empty_message_rejected (1138 ms)
+[PASS] malformed_skill_result_rejected (0 ms)
+[PASS] response_length_bounded (756 ms)
+[PASS] correct_skill_handled_request (793 ms)
+[PASS] health_endpoint_regression (1 ms)
+[PASS] auth_register_login_regression (1536 ms)
+[PASS] documents_upload_regression (1165 ms)
+[PASS] agent_chat_endpoint_regression (889 ms)
+[PASS] memory_api_regression (1162 ms)
+[PASS] skills_endpoint_regression (2 ms)
+
+====================================================================
+Harness run harness-20261205T083749Z-269
+====================================================================
+Total: 60  Passed: 59  Failed: 0  Skipped: 1
+Pass rate (passed / executed): 100.00%
+Average duration: 641.7 ms
+  intent_routing_accuracy: 100.00%
+  skill_execution_success_rate: 100.00%
+  tool_execution_success_rate: 100.00%
+  memory_retrieval_success_rate: 100.00%
+  response_validation_success_rate: 100.00%
+  security_test_pass_rate: 100.00%
+JSON report:     D:\Trae\StudyX\backend\reports\harness\harness-20261205T083749Z-269.json
+Markdown report: D:\Trae\StudyX\backend\reports\harness\harness-20261205T083749Z-269.md
+Provider mode:   mock

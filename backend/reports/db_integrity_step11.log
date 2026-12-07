@@ -1,0 +1,28 @@
+﻿database: d:\Trae\StudyX\backend\data\step11_e2e.db
+tables (16): agent_execution_logs, agent_memories, document_chunks, flashcard_sets, flashcards, homework_sessions, learning_progress, notes, quiz_attempts, quiz_questions, quizzes, study_documents, study_plans, study_tasks, user_profiles, users
+
+table                        rows
+----------------------------------------
+agent_execution_logs         77
+agent_memories               0
+document_chunks              0
+flashcard_sets               2
+flashcards                   2
+homework_sessions            8
+learning_progress            6
+notes                        2
+quiz_attempts                2
+quiz_questions               6
+quizzes                      2
+study_documents              2
+study_plans                  9
+study_tasks                  69
+user_profiles                18
+users                        18
+
+PRAGMA foreign_key_check: OK (no violations)
+orphan check — document_chunks without document: 0
+orphan check — flashcards without set: unavailable (no such column: f.set_id)
+orphan check — quiz_questions without quiz: 0
+orphan check — study_tasks without plan: 0
+orphan check — memories without user: 0

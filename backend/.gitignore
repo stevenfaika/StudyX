@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local database and user uploads
+data/
+uploads/
+
+# Secrets and environment overrides — never commit these
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Local test database used by the Step 8 integration harness
+data/step8_e2e.db

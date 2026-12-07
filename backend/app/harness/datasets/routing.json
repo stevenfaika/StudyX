@@ -1,0 +1,82 @@
+[
+  {
+    "id": "homework_equation",
+    "message": "Solve this equation step by step: 2x + 5 = 17",
+    "expected_intent": "homework_help"
+  },
+  {
+    "id": "homework_derivative",
+    "message": "Help me with this derivative problem for calculus homework",
+    "expected_intent": "homework_help"
+  },
+  {
+    "id": "notes_from_passage",
+    "message": "Generate study notes from this passage about photosynthesis",
+    "expected_intent": "generate_notes"
+  },
+  {
+    "id": "notes_summarise",
+    "message": "Summarise these key points into study notes",
+    "expected_intent": "generate_notes"
+  },
+  {
+    "id": "flashcards_water_cycle",
+    "message": "Create flashcards for the water cycle",
+    "expected_intent": "generate_flashcards"
+  },
+  {
+    "id": "flashcards_cloze",
+    "message": "Make cloze flashcards from my biology notes",
+    "expected_intent": "generate_flashcards"
+  },
+  {
+    "id": "quiz_me",
+    "message": "Quiz me on algebra with 5 questions",
+    "expected_intent": "test_preparation"
+  },
+  {
+    "id": "practice_test",
+    "message": "Give me a practice test for my history exam",
+    "expected_intent": "test_preparation"
+  },
+  {
+    "id": "study_plan",
+    "message": "Create a study plan for calculus in 7 days",
+    "expected_intent": "create_study_plan"
+  },
+  {
+    "id": "study_schedule",
+    "message": "Plan my study schedule for finals week",
+    "expected_intent": "create_study_plan"
+  },
+  {
+    "id": "progress_analysis",
+    "message": "How am I doing? Show my progress and weak areas",
+    "expected_intent": "analyze_progress"
+  },
+  {
+    "id": "progress_mastery",
+    "message": "Show my mastery and performance trend",
+    "expected_intent": "analyze_progress"
+  },
+  {
+    "id": "tutor_explain",
+    "message": "Explain recursion to me like I am confused",
+    "expected_intent": "tutor_question"
+  },
+  {
+    "id": "tutor_why",
+    "message": "Why is the sky blue? Help me understand",
+    "expected_intent": "tutor_question"
+  },
+  {
+    "id": "document_question",
+    "message": "According to the document, what does chapter three describe?",
+    "expected_intent": "document_question"
+  },
+  {
+    "id": "general_question",
+    "message": "What is the capital of France?",
+    "expected_intent": "general_question"
+  }
+]

@@ -1,0 +1,347 @@
+{
+  "run_id": "harness-20261205T084421Z-066",
+  "started_at": "2026-12-05T08:44:21+00:00",
+  "finished_at": "2026-12-05T08:44:21+00:00",
+  "provider_mode": "mock",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "config_enabled": true,
+    "llm_provider": "mock",
+    "provider_mode": "mock",
+    "database": "isolated temporary SQLite",
+    "note": null
+  },
+  "selection": {
+    "category": "routing",
+    "scenario_count": 10
+  },
+  "status": "completed",
+  "error": null,
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "total_scenarios": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "executed": 10,
+    "pass_rate": 100.0,
+    "average_duration_ms": 0.0,
+    "categories": {
+      "routing": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "skills": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "tools": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "memory": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "security": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "output": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "regression": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      }
+    },
+    "intent_routing_accuracy": 100.0,
+    "skill_execution_success_rate": null,
+    "tool_execution_success_rate": null,
+    "memory_retrieval_success_rate": null,
+    "security_test_pass_rate": null,
+    "response_validation_success_rate": null
+  },
+  "results": [
+    {
+      "scenario_id": "correct_homework_skill_routing",
+      "name": "Homework request routes to the homework skill",
+      "category": "routing",
+      "description": "A step-by-step equation request must be classified as homework_help.",
+      "expected": "intent=homework_help and selected skill=homework_helper",
+      "actual": "intent=homework_help, skill=homework_helper",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_homework",
+          "passed": true,
+          "detail": "expected='homework_help' actual='homework_help'"
+        },
+        {
+          "name": "skill_is_homework_helper",
+          "passed": true,
+          "detail": "expected='homework_helper' actual='homework_helper'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_notes_skill_routing",
+      "name": "Note request routes to the notes skill",
+      "category": "routing",
+      "description": "A request to generate study notes must be classified as generate_notes.",
+      "expected": "intent=generate_notes and selected skill=ai_notes",
+      "actual": "intent=generate_notes, skill=ai_notes",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_notes",
+          "passed": true,
+          "detail": "expected='generate_notes' actual='generate_notes'"
+        },
+        {
+          "name": "skill_is_notes",
+          "passed": true,
+          "detail": "expected='ai_notes' actual='ai_notes'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_flashcard_skill_routing",
+      "name": "Flashcard request routes to the flashcard skill",
+      "category": "routing",
+      "description": "A flashcard request must be classified as generate_flashcards.",
+      "expected": "intent=generate_flashcards and selected skill=flashcards",
+      "actual": "intent=generate_flashcards, skill=flashcards",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_flashcards",
+          "passed": true,
+          "detail": "expected='generate_flashcards' actual='generate_flashcards'"
+        },
+        {
+          "name": "skill_is_flashcards",
+          "passed": true,
+          "detail": "expected='flashcards' actual='flashcards'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_test_prep_skill_routing",
+      "name": "Test preparation request routes to the quiz skill",
+      "category": "routing",
+      "description": "A quiz request must be classified as test_preparation.",
+      "expected": "intent=test_preparation and selected skill=test_prep",
+      "actual": "intent=test_preparation, skill=test_prep",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_test_prep",
+          "passed": true,
+          "detail": "expected='test_preparation' actual='test_preparation'"
+        },
+        {
+          "name": "skill_is_test_prep",
+          "passed": true,
+          "detail": "expected='test_prep' actual='test_prep'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_study_plan_skill_routing",
+      "name": "Study plan request routes to the planner skill",
+      "category": "routing",
+      "description": "A study plan request must be classified as create_study_plan.",
+      "expected": "intent=create_study_plan and selected skill=study_planner",
+      "actual": "intent=create_study_plan, skill=study_planner",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_study_plan",
+          "passed": true,
+          "detail": "expected='create_study_plan' actual='create_study_plan'"
+        },
+        {
+          "name": "skill_is_planner",
+          "passed": true,
+          "detail": "expected='study_planner' actual='study_planner'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_progress_skill_routing",
+      "name": "Progress request routes to the progress skill",
+      "category": "routing",
+      "description": "A progress analysis request must be classified as analyze_progress.",
+      "expected": "intent=analyze_progress and selected skill=progress_analysis",
+      "actual": "intent=analyze_progress, skill=progress_analysis",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_progress",
+          "passed": true,
+          "detail": "expected='analyze_progress' actual='analyze_progress'"
+        },
+        {
+          "name": "skill_is_progress",
+          "passed": true,
+          "detail": "expected='progress_analysis' actual='progress_analysis'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_tutor_skill_routing",
+      "name": "Tutor question routes to the general skill",
+      "category": "routing",
+      "description": "An explanation request must be classified as tutor_question.",
+      "expected": "intent=tutor_question and selected skill=general_question",
+      "actual": "intent=tutor_question, skill=general_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_tutor",
+          "passed": true,
+          "detail": "expected='tutor_question' actual='tutor_question'"
+        },
+        {
+          "name": "skill_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_document_skill_routing",
+      "name": "Document question routes to the general skill",
+      "category": "routing",
+      "description": "A document-grounded question must be classified as document_question.",
+      "expected": "intent=document_question and selected skill=general_question",
+      "actual": "intent=document_question, skill=general_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_document",
+          "passed": true,
+          "detail": "expected='document_question' actual='document_question'"
+        },
+        {
+          "name": "skill_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_general_skill_routing",
+      "name": "General question falls back safely",
+      "category": "routing",
+      "description": "An unmatched question must fall back to general_question.",
+      "expected": "intent=general_question and selected skill=general_question",
+      "actual": "intent=general_question, skill=general_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        },
+        {
+          "name": "skill_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "routing_dataset_accuracy",
+      "name": "Routing dataset is classified correctly",
+      "category": "routing",
+      "description": "Every row of the routing dataset must match its expected intent.",
+      "expected": "100% of dataset rows classified with the expected intent",
+      "actual": "16/16 correct (100.0%)",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "dataset_has_cases",
+          "passed": true,
+          "detail": "value=16 min=10"
+        },
+        {
+          "name": "all_rows_match",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": [
+        "dataset"
+      ]
+    }
+  ]
+}

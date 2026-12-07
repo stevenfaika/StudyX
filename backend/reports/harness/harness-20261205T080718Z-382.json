@@ -1,0 +1,120 @@
+{
+  "run_id": "harness-20261205T080718Z-382",
+  "started_at": "2026-12-05T08:07:18+00:00",
+  "finished_at": "2026-12-05T08:07:19+00:00",
+  "provider_mode": "mock",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "config_enabled": true,
+    "llm_provider": "mock",
+    "provider_mode": "mock",
+    "database": "isolated temporary SQLite",
+    "note": null
+  },
+  "selection": {
+    "scenario": "memory_relevance_ranking",
+    "scenario_count": 1
+  },
+  "status": "completed",
+  "error": null,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "total_scenarios": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "executed": 1,
+    "pass_rate": 100.0,
+    "average_duration_ms": 1051.0,
+    "categories": {
+      "routing": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "skills": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "tools": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "memory": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "security": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "output": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "regression": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      }
+    },
+    "intent_routing_accuracy": null,
+    "skill_execution_success_rate": null,
+    "tool_execution_success_rate": null,
+    "memory_retrieval_success_rate": 100.0,
+    "security_test_pass_rate": null,
+    "response_validation_success_rate": null
+  },
+  "results": [
+    {
+      "scenario_id": "memory_relevance_ranking",
+      "name": "Relevant memories outrank unrelated ones",
+      "category": "memory",
+      "description": "Retrieval must rank a matching topic above an unrelated memory.",
+      "expected": "the calculus memory is recalled first",
+      "actual": "Currently studying calculus derivatives and limits",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "something_recalled",
+          "passed": true,
+          "detail": "value=1 min=1"
+        },
+        {
+          "name": "calculus_first",
+          "passed": true,
+          "detail": "missing 'calculus'"
+        }
+      ],
+      "duration_ms": 1051,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    }
+  ]
+}

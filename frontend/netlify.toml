@@ -1,0 +1,17 @@
+# Netlify configuration for the StudyX frontend (Vite SPA).
+# In Netlify, set "Base directory" to `frontend` when importing the repository.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-side routing: React Router handles all paths, so every URL is served
+# the SPA shell instead of a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# VITE_API_BASE_URL must be set in Netlify's environment variables to the public
+# backend URL, e.g. https://studyx-api.onrender.com. Vite inlines this value at
+# build time, so changing it requires a redeploy.

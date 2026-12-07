@@ -1,0 +1,30 @@
+﻿====================================================================================================
+HTTP 200 | Generate notes for my biology lecture.
+{
+  "intent": "generate_notes",
+  "selected_skill": "ai_notes",
+  "success": false,
+  "status": "error",
+  "warnings": []
+}
+response: The 'ai_notes' skill could not complete your request: Notes need real study material. Paste at least a short passage (60+ characters) or use an uploaded document that has extracted text.
+====================================================================================================
+HTTP 200 | Create flashcards for cell biology.
+{
+  "intent": "generate_flashcards",
+  "selected_skill": "flashcards",
+  "success": false,
+  "status": "error",
+  "warnings": []
+}
+response: The 'flashcards' skill could not complete your request: Flashcard generation from a topic alone needs a real LLM provider. With the deterministic MockProvider, paste the study material (60+ characters) so cards can be extracted from it.
+====================================================================================================
+HTTP 200 | Give me a practice test on algebra.
+{
+  "intent": "test_preparation",
+  "selected_skill": "test_prep",
+  "success": false,
+  "status": "error",
+  "warnings": []
+}
+response: The 'test_prep' skill could not complete your request: Quiz generation from a topic alone needs a real LLM provider. With the deterministic MockProvider, paste the study material (80+ characters) so questions can be extracted from it.

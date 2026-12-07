@@ -1,0 +1,51 @@
+﻿python : C:\Users\Steven\AppData\Local\Programs\Python\Python313\Lib\site-packages\fitz\__init__.py:17: FutureWarning: 
+The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+At line:15 char:2174
++ ... E_URL='http://127.0.0.1:8124'; python tests/e2e_step8.py 2>&1 | Tee-O ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Steven...mupdf` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[PASS] health endpoint — {"status":"ok","app_name":"StudyX","version":"0.1.0","database_url":"sqlite+aiosqlite:///./data/step11_e2e.db"}
+[PASS] CORS preflight allows the configured frontend origin — status=200 origin=http://localhost:5173
+[PASS] register student A — {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk2NDYzNTkwLCJpYXQiOjE3OTY0NTk5OTAsImVtYWlsIjoic3RlcDguYS4xNzk2NDU5OTg0QGV4YW1wbG
+[PASS] registration returns a bearer token — eyJhbGciOiJIUzI1NiIsInR5...
+[PASS] GET /api/users/me returns the profile — status=200
+[PASS] invalid login is rejected with 401 — Invalid email or password
+[PASS] unauthorized request without a token is rejected
+[PASS] expired token is rejected with 401
+[PASS] new account returns empty lists and zeroed dashboard — documents=0 notes=0
+[PASS] agent chat returns a real response with intent/skill/provider — intent=tutor_question skill=general_question provider=mock
+[PASS] agent response reports the authenticated user only through the token
+[PASS] notes are generated and persisted — status=200 notes=1
+[PASS] saved note can be updated
+[PASS] PDF upload succeeds — {"id":1,"user_id":1,"filename":"step8-biology.pdf","course_tag":"BIO-201","topic_tags":"","file_size_bytes":958,"mime_type":"application/pdf","word_count":0,"cr
+[PASS] authenticated document download returns the stored file — status=200 bytes=958
+[PASS] server-side document search filters by course tag — hit=1 miss=0
+[PASS] unsupported upload type is rejected — Unsupported file type 'exe'. Allowed: pdf, txt, md
+[PASS] oversized upload is rejected — File exceeds 20 MB limit
+[PASS] flashcards are generated and persisted — status=200 sets=1
+[PASS] flashcard set detail returns its cards
+[PASS] flashcard can be updated
+[PASS] flashcard review updates the SRS box — box=2
+[PASS] flashcard can be deleted — before=2 after=1
+[PASS] quiz is generated and persisted — status=200 quizzes=1
+[PASS] quiz questions are retrievable and include answer keys
+[PASS] quiz answers are graded and the attempt is saved — score=66.66666666666666%
+[PASS] quiz attempt history is listed — total=1
+[PASS] study plan creates real tasks — status=200 tasks=14
+[PASS] study task can be marked completed
+[PASS] study task can be deleted
+[PASS] progress topics reflect graded quiz activity — topics=3
+[PASS] progress dashboard reports real aggregates — avg_quiz_score=66.66666666666666
+[PASS] register second student
+[PASS] student B cannot read student A's document — status=403
+[PASS] student B cannot read student A's note — status=404
+[PASS] student B cannot read student A's flashcard set — status=404
+[PASS] student B cannot read student A's quiz — status=404
+[PASS] student B sees an empty workspace (no leakage) — total=0
+[PASS] backend-unavailable probe raises a network error — ReadTimeout
+[PASS] requests without a token after logout are rejected
+
+SUMMARY: 40 passed, 0 failed, 40 checks

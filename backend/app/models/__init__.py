@@ -1,0 +1,38 @@
+"""Re-export every ORM model for convenient one-line imports."""
+from app.models.tables import (
+    AgentExecutionLog,
+    AgentMemory,
+    DocumentChunk,
+    Flashcard,
+    FlashcardSet,
+    HomeworkSession,
+    LearningProgress,
+    Note,
+    Quiz,
+    QuizAttempt,
+    QuizQuestion,
+    StudyDocument,
+    StudyPlan,
+    StudyTask,
+    User,
+    UserProfile,
+)
+
+__all__ = [
+    "User",
+    "UserProfile",
+    "StudyDocument",
+    "DocumentChunk",
+    "HomeworkSession",
+    "Note",
+    "FlashcardSet",
+    "Flashcard",
+    "Quiz",
+    "QuizQuestion",
+    "QuizAttempt",
+    "StudyPlan",
+    "StudyTask",
+    "LearningProgress",
+    "AgentMemory",
+    "AgentExecutionLog",
+]

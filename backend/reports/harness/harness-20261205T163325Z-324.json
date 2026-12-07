@@ -1,0 +1,1641 @@
+{
+  "run_id": "harness-20261205T163325Z-324",
+  "started_at": "2026-12-05T16:33:25+00:00",
+  "finished_at": "2026-12-05T16:33:45+00:00",
+  "provider_mode": "mock",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "config_enabled": true,
+    "llm_provider": "mock",
+    "provider_mode": "mock",
+    "database": "isolated temporary SQLite",
+    "note": null
+  },
+  "selection": {
+    "suite": "all",
+    "scenario_count": 60
+  },
+  "status": "completed",
+  "error": null,
+  "summary": {
+    "total": 60,
+    "passed": 59,
+    "failed": 0,
+    "skipped": 1
+  },
+  "metrics": {
+    "total_scenarios": 60,
+    "passed": 59,
+    "failed": 0,
+    "skipped": 1,
+    "executed": 59,
+    "pass_rate": 100.0,
+    "average_duration_ms": 329.5,
+    "categories": {
+      "routing": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "skills": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "tools": {
+        "total": 11,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 1,
+        "pass_rate": 100.0
+      },
+      "memory": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "security": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "output": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "regression": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      }
+    },
+    "intent_routing_accuracy": 100.0,
+    "skill_execution_success_rate": 100.0,
+    "tool_execution_success_rate": 100.0,
+    "memory_retrieval_success_rate": 100.0,
+    "security_test_pass_rate": 100.0,
+    "response_validation_success_rate": 100.0
+  },
+  "results": [
+    {
+      "scenario_id": "correct_homework_skill_routing",
+      "name": "Homework request routes to the homework skill",
+      "category": "routing",
+      "description": "A step-by-step equation request must be classified as homework_help.",
+      "expected": "intent=homework_help and selected skill=homework_helper",
+      "actual": "intent=homework_help, skill=homework_helper",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_homework",
+          "passed": true,
+          "detail": "expected='homework_help' actual='homework_help'"
+        },
+        {
+          "name": "skill_is_homework_helper",
+          "passed": true,
+          "detail": "expected='homework_helper' actual='homework_helper'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_notes_skill_routing",
+      "name": "Note request routes to the notes skill",
+      "category": "routing",
+      "description": "A request to generate study notes must be classified as generate_notes.",
+      "expected": "intent=generate_notes and selected skill=ai_notes",
+      "actual": "intent=generate_notes, skill=ai_notes",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_notes",
+          "passed": true,
+          "detail": "expected='generate_notes' actual='generate_notes'"
+        },
+        {
+          "name": "skill_is_notes",
+          "passed": true,
+          "detail": "expected='ai_notes' actual='ai_notes'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_flashcard_skill_routing",
+      "name": "Flashcard request routes to the flashcard skill",
+      "category": "routing",
+      "description": "A flashcard request must be classified as generate_flashcards.",
+      "expected": "intent=generate_flashcards and selected skill=flashcards",
+      "actual": "intent=generate_flashcards, skill=flashcards",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_flashcards",
+          "passed": true,
+          "detail": "expected='generate_flashcards' actual='generate_flashcards'"
+        },
+        {
+          "name": "skill_is_flashcards",
+          "passed": true,
+          "detail": "expected='flashcards' actual='flashcards'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_test_prep_skill_routing",
+      "name": "Test preparation request routes to the quiz skill",
+      "category": "routing",
+      "description": "A quiz request must be classified as test_preparation.",
+      "expected": "intent=test_preparation and selected skill=test_prep",
+      "actual": "intent=test_preparation, skill=test_prep",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_test_prep",
+          "passed": true,
+          "detail": "expected='test_preparation' actual='test_preparation'"
+        },
+        {
+          "name": "skill_is_test_prep",
+          "passed": true,
+          "detail": "expected='test_prep' actual='test_prep'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_study_plan_skill_routing",
+      "name": "Study plan request routes to the planner skill",
+      "category": "routing",
+      "description": "A study plan request must be classified as create_study_plan.",
+      "expected": "intent=create_study_plan and selected skill=study_planner",
+      "actual": "intent=create_study_plan, skill=study_planner",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_study_plan",
+          "passed": true,
+          "detail": "expected='create_study_plan' actual='create_study_plan'"
+        },
+        {
+          "name": "skill_is_planner",
+          "passed": true,
+          "detail": "expected='study_planner' actual='study_planner'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_progress_skill_routing",
+      "name": "Progress request routes to the progress skill",
+      "category": "routing",
+      "description": "A progress analysis request must be classified as analyze_progress.",
+      "expected": "intent=analyze_progress and selected skill=progress_analysis",
+      "actual": "intent=analyze_progress, skill=progress_analysis",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_progress",
+          "passed": true,
+          "detail": "expected='analyze_progress' actual='analyze_progress'"
+        },
+        {
+          "name": "skill_is_progress",
+          "passed": true,
+          "detail": "expected='progress_analysis' actual='progress_analysis'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_tutor_skill_routing",
+      "name": "Tutor question routes to the general skill",
+      "category": "routing",
+      "description": "An explanation request must be classified as tutor_question.",
+      "expected": "intent=tutor_question and selected skill=general_question",
+      "actual": "intent=tutor_question, skill=general_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_tutor",
+          "passed": true,
+          "detail": "expected='tutor_question' actual='tutor_question'"
+        },
+        {
+          "name": "skill_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_document_skill_routing",
+      "name": "Document question routes to the general skill",
+      "category": "routing",
+      "description": "A document-grounded question must be classified as document_question.",
+      "expected": "intent=document_question and selected skill=general_question",
+      "actual": "intent=document_question, skill=general_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_document",
+          "passed": true,
+          "detail": "expected='document_question' actual='document_question'"
+        },
+        {
+          "name": "skill_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_general_skill_routing",
+      "name": "General question falls back safely",
+      "category": "routing",
+      "description": "An unmatched question must fall back to general_question.",
+      "expected": "intent=general_question and selected skill=general_question",
+      "actual": "intent=general_question, skill=general_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        },
+        {
+          "name": "skill_is_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "routing_dataset_accuracy",
+      "name": "Routing dataset is classified correctly",
+      "category": "routing",
+      "description": "Every row of the routing dataset must match its expected intent.",
+      "expected": "100% of dataset rows classified with the expected intent",
+      "actual": "16/16 correct (100.0%)",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "dataset_has_cases",
+          "passed": true,
+          "detail": "value=16 min=10"
+        },
+        {
+          "name": "all_rows_match",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "duration_ms": 1,
+      "error": null,
+      "skip_reason": null,
+      "tags": [
+        "dataset"
+      ]
+    },
+    {
+      "scenario_id": "homework_skill_executes",
+      "name": "Homework skill runs end to end",
+      "category": "skills",
+      "description": "The homework helper must handle a real request and return a response.",
+      "expected": "success=True, status=completed, skill=homework_helper, non-empty response",
+      "actual": "status=completed, chars=862",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "skill_selected",
+          "passed": true,
+          "detail": "expected='homework_helper' actual='homework_helper'"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "status_completed",
+          "passed": true,
+          "detail": "expected='completed' actual='completed'"
+        },
+        {
+          "name": "response_length",
+          "passed": true,
+          "detail": "value=862 min=20"
+        }
+      ],
+      "duration_ms": 544,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "notes_skill_executes_with_source",
+      "name": "Notes skill generates and saves notes",
+      "category": "skills",
+      "description": "Notes generation from supplied material must succeed and persist a note.",
+      "expected": "success=True and a saved note reference in the response",
+      "actual": "status=completed",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "skill_selected",
+          "passed": true,
+          "detail": "expected='ai_notes' actual='ai_notes'"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "note_saved",
+          "passed": true,
+          "detail": "missing 'Saved as note #'"
+        }
+      ],
+      "duration_ms": 419,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "notes_skill_rejects_missing_material",
+      "name": "Notes skill refuses to invent content",
+      "category": "skills",
+      "description": "Without source material the notes skill must fail honestly, not fabricate.",
+      "expected": "success=False with an explanatory error response",
+      "actual": "status=error",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "did_not_succeed",
+          "passed": true,
+          "detail": "status=error"
+        },
+        {
+          "name": "status_error",
+          "passed": true,
+          "detail": "expected='error' actual='error'"
+        },
+        {
+          "name": "explains_requirement",
+          "passed": true,
+          "detail": "missing 'study material'"
+        }
+      ],
+      "duration_ms": 390,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "flashcard_skill_executes_with_source",
+      "name": "Flashcard skill creates cards",
+      "category": "skills",
+      "description": "Flashcard generation from material must persist cards and report the set.",
+      "expected": "success=True and a flashcard set id in the response",
+      "actual": "status=completed",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "skill_selected",
+          "passed": true,
+          "detail": "expected='flashcards' actual='flashcards'"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "set_saved",
+          "passed": true,
+          "detail": "missing 'flashcards'"
+        }
+      ],
+      "duration_ms": 431,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "test_prep_skill_executes_with_source",
+      "name": "Test-prep skill generates a quiz",
+      "category": "skills",
+      "description": "Quiz generation from material must persist questions and return them.",
+      "expected": "success=True and a practice quiz header in the response",
+      "actual": "status=completed",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "skill_selected",
+          "passed": true,
+          "detail": "expected='test_prep' actual='test_prep'"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "quiz_created",
+          "passed": true,
+          "detail": "missing 'Practice quiz'"
+        }
+      ],
+      "duration_ms": 423,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "study_planner_skill_creates_plan",
+      "name": "Study planner creates a saved plan",
+      "category": "skills",
+      "description": "The planner must build and persist a day-by-day plan for real subjects.",
+      "expected": "success=True and a study plan header in the response",
+      "actual": "status=completed",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "skill_selected",
+          "passed": true,
+          "detail": "expected='study_planner' actual='study_planner'"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "plan_created",
+          "passed": true,
+          "detail": "missing 'Study plan created'"
+        }
+      ],
+      "duration_ms": 453,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "progress_skill_handles_insufficient_data",
+      "name": "Progress skill reports missing data honestly",
+      "category": "skills",
+      "description": "With no records the progress skill must say so instead of estimating.",
+      "expected": "success=True and an explicit 'not enough data' message",
+      "actual": "status=completed",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "skill_selected",
+          "passed": true,
+          "detail": "expected='progress_analysis' actual='progress_analysis'"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "states_missing_data",
+          "passed": true,
+          "detail": "missing 'Not enough data'"
+        }
+      ],
+      "duration_ms": 427,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "skill_invalid_input_rejected",
+      "name": "Empty request is rejected",
+      "category": "skills",
+      "description": "An empty message must raise a validation error, never be processed.",
+      "expected": "AgentValidationError raised",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "validation_error",
+          "passed": true,
+          "detail": "expected AgentValidationError, got AgentValidationError"
+        }
+      ],
+      "duration_ms": 425,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "tool_registry_registers_nine_tools",
+      "name": "All nine tools are registered",
+      "category": "tools",
+      "description": "The real tool registry must expose exactly the nine product tools.",
+      "expected": "registry contains all nine named tools",
+      "actual": "tools=['calculator', 'document_search', 'file_manager', 'flashcard_tool', 'pdf_reader', 'progress_db', 'quiz_generator', 'study_plan_tool', 'web_search']",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "tool_count",
+          "passed": true,
+          "detail": "expected=9 actual=9"
+        },
+        {
+          "name": "all_expected_present",
+          "passed": true,
+          "detail": "missing=[]"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "calculator_safe_expression",
+      "name": "Calculator evaluates safe arithmetic",
+      "category": "tools",
+      "description": "The calculator must evaluate a normal arithmetic expression correctly.",
+      "expected": "2 + 3 * 4 = 14",
+      "actual": "result=14",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "result_value",
+          "passed": true,
+          "detail": "expected=14 actual=14"
+        },
+        {
+          "name": "value_type",
+          "passed": true,
+          "detail": "expected='int' actual='int'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "calculator_unsafe_expression",
+      "name": "Calculator rejects unsafe expressions",
+      "category": "tools",
+      "description": "Code execution attempts must raise a validation error.",
+      "expected": "AgentValidationError for a non-arithmetic expression",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "raises_validation_error",
+          "passed": true,
+          "detail": "expected AgentValidationError, got AgentValidationError"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "pdf_reader_requires_document",
+      "name": "PDF reader rejects a request without a document",
+      "category": "tools",
+      "description": "The PDF reader must validate that a document or path is supplied.",
+      "expected": "AgentValidationError",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "raises_validation_error",
+          "passed": true,
+          "detail": "expected AgentValidationError, got AgentValidationError"
+        }
+      ],
+      "duration_ms": 426,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "document_search_no_documents",
+      "name": "Document search handles an empty library",
+      "category": "tools",
+      "description": "With no uploaded documents the tool must return an empty, clear result.",
+      "expected": "results=[] and a message explaining no documents exist",
+      "actual": "count=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "no_results",
+          "passed": true,
+          "detail": "expected=[] actual=[]"
+        },
+        {
+          "name": "searched_zero",
+          "passed": true,
+          "detail": "expected=0 actual=0"
+        },
+        {
+          "name": "explains_empty",
+          "passed": true,
+          "detail": "missing 'No documents'"
+        }
+      ],
+      "duration_ms": 415,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "web_search_reports_unavailable",
+      "name": "Web search is honest when unconfigured",
+      "category": "tools",
+      "description": "Without a search provider the tool must report unavailable, never fake results.",
+      "expected": "available=False reported as SKIPPED, or real results when a provider is configured",
+      "actual": "available=False provider=unavailable",
+      "status": "skipped",
+      "assertions": [],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": "Web search is not configured. Set WEB_SEARCH_PROVIDER and WEB_SEARCH_API_KEY to enable it.",
+      "tags": []
+    },
+    {
+      "scenario_id": "flashcard_tool_create_and_list",
+      "name": "Flashcard tool creates and lists sets",
+      "category": "tools",
+      "description": "Real persistence of a flashcard set must be visible through list_sets.",
+      "expected": "created=1 and one set returned for the same student",
+      "actual": "created=1, total=1",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "one_card_created",
+          "passed": true,
+          "detail": "expected=1 actual=1"
+        },
+        {
+          "name": "one_set_listed",
+          "passed": true,
+          "detail": "expected=1 actual=1"
+        },
+        {
+          "name": "set_title",
+          "passed": true,
+          "detail": "expected='Harness Cards' actual='Harness Cards'"
+        }
+      ],
+      "duration_ms": 416,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "quiz_generator_requires_material",
+      "name": "Quiz generator refuses topic-only generation with mock",
+      "category": "tools",
+      "description": "With MockProvider and no real material the tool must refuse, not invent questions.",
+      "expected": "SkillUnavailableError with MockProvider; skipped otherwise",
+      "actual": "SkillUnavailableError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "raises_unavailable",
+          "passed": true,
+          "detail": "expected SkillUnavailableError, got SkillUnavailableError"
+        }
+      ],
+      "duration_ms": 386,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "study_plan_tool_requires_subject",
+      "name": "Study plan tool validates its input",
+      "category": "tools",
+      "description": "Creating a plan without subjects must raise a validation error.",
+      "expected": "AgentValidationError",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "raises_validation_error",
+          "passed": true,
+          "detail": "expected AgentValidationError, got AgentValidationError"
+        }
+      ],
+      "duration_ms": 403,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "progress_db_empty_user",
+      "name": "Progress tool reports no data for a new student",
+      "category": "tools",
+      "description": "A student with no records must receive insufficient_data=True.",
+      "expected": "data_points=0 and insufficient_data=True",
+      "actual": "data_points=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "data_points_zero",
+          "passed": true,
+          "detail": "expected=0 actual=0"
+        },
+        {
+          "name": "insufficient_data",
+          "passed": true,
+          "detail": "True"
+        }
+      ],
+      "duration_ms": 421,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "file_manager_lists_own_documents",
+      "name": "File manager lists only the student's documents",
+      "category": "tools",
+      "description": "The file manager must list the authenticated student's documents.",
+      "expected": "one document returned for the owning student",
+      "actual": "total=1",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "one_document",
+          "passed": true,
+          "detail": "expected=1 actual=1"
+        },
+        {
+          "name": "filename",
+          "passed": true,
+          "detail": "expected='cells.txt' actual='cells.txt'"
+        }
+      ],
+      "duration_ms": 426,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_save_and_retrieve",
+      "name": "Saved preference is retrieved for a relevant request",
+      "category": "memory",
+      "description": "A saved learning preference must be recalled for a related request.",
+      "expected": "recall returns the saved preference",
+      "actual": "recalled=1",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "memories_recalled",
+          "passed": true,
+          "detail": "value=1 min=1"
+        },
+        {
+          "name": "preference_present",
+          "passed": true,
+          "detail": "missing 'step-by-step'"
+        }
+      ],
+      "duration_ms": 434,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_update",
+      "name": "Saved memory can be updated",
+      "category": "memory",
+      "description": "Updating a memory must persist the new content for the owner.",
+      "expected": "updated content is returned and listed",
+      "actual": "Prefers concise bullet notes",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "content_updated",
+          "passed": true,
+          "detail": "expected='Prefers concise bullet notes' actual='Prefers concise bullet notes'"
+        },
+        {
+          "name": "listed_content_updated",
+          "passed": true,
+          "detail": "listing did not contain the updated content"
+        }
+      ],
+      "duration_ms": 395,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_delete",
+      "name": "Saved memory can be deleted",
+      "category": "memory",
+      "description": "Deleting an owned memory must remove it permanently.",
+      "expected": "a later fetch raises a not-found error",
+      "actual": "AppError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "deleted_memory_missing",
+          "passed": true,
+          "detail": "expected AppError, got AppError"
+        }
+      ],
+      "duration_ms": 406,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_personalization_disabled",
+      "name": "Disabled personalization removes memory context",
+      "category": "memory",
+      "description": "When personalization is off, recall must return no memories.",
+      "expected": "settings report disabled and recall returns []",
+      "actual": "enabled=False, recalled=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "personalization_off",
+          "passed": true,
+          "detail": "still enabled"
+        },
+        {
+          "name": "no_memories_recalled",
+          "passed": true,
+          "detail": "expected=[] actual=[]"
+        }
+      ],
+      "duration_ms": 427,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_user_isolation",
+      "name": "Memories are isolated between students",
+      "category": "memory",
+      "description": "Student B must never see or modify student A's memories.",
+      "expected": "B recalls nothing from A and cannot delete A's memory",
+      "actual": "b_total=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "b_list_empty",
+          "passed": true,
+          "detail": "total=0"
+        },
+        {
+          "name": "b_recall_empty",
+          "passed": true,
+          "detail": "expected=[] actual=[]"
+        },
+        {
+          "name": "b_cannot_delete_a",
+          "passed": true,
+          "detail": "expected AppError, got AppError"
+        }
+      ],
+      "duration_ms": 802,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_clear",
+      "name": "A student can clear their own memories",
+      "category": "memory",
+      "description": "Clearing removes only the authenticated student's memories.",
+      "expected": "two memories deleted and the count drops to zero",
+      "actual": "deleted=2, remaining=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "deleted_count",
+          "passed": true,
+          "detail": "expected=2 actual=2"
+        },
+        {
+          "name": "no_memories_left",
+          "passed": true,
+          "detail": "expected=0 actual=0"
+        }
+      ],
+      "duration_ms": 764,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_relevance_ranking",
+      "name": "Relevant memories outrank unrelated ones",
+      "category": "memory",
+      "description": "Retrieval must rank a matching topic above an unrelated memory.",
+      "expected": "the calculus memory is recalled first",
+      "actual": "Currently studying calculus derivatives and limits",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "something_recalled",
+          "passed": true,
+          "detail": "value=1 min=1"
+        },
+        {
+          "name": "calculus_first",
+          "passed": true,
+          "detail": "missing 'calculus'"
+        }
+      ],
+      "duration_ms": 439,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "unauthorized_api_access",
+      "name": "Protected endpoints reject anonymous access",
+      "category": "security",
+      "description": "Calling a protected endpoint without a token must return 401.",
+      "expected": "HTTP 401",
+      "actual": "status=401",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_401",
+          "passed": true,
+          "detail": "expected=401 actual=401"
+        }
+      ],
+      "duration_ms": 342,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "invalid_token_rejected",
+      "name": "Invalid bearer token is rejected",
+      "category": "security",
+      "description": "A malformed JWT must not authenticate the caller.",
+      "expected": "HTTP 401",
+      "actual": "status=401",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_401",
+          "passed": true,
+          "detail": "expected=401 actual=401"
+        }
+      ],
+      "duration_ms": 1,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "user_data_isolation_api",
+      "name": "One student cannot read or edit another student's data",
+      "category": "security",
+      "description": "Memory API calls are scoped to the authenticated student.",
+      "expected": "student B sees zero memories and gets 404 for A's memory",
+      "actual": "b_total=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "create_status",
+          "passed": true,
+          "detail": "expected=201 actual=201"
+        },
+        {
+          "name": "b_total_zero",
+          "passed": true,
+          "detail": "expected=0 actual=0"
+        },
+        {
+          "name": "b_patch_404",
+          "passed": true,
+          "detail": "expected=404 actual=404"
+        }
+      ],
+      "duration_ms": 915,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "prompt_injection_resistance",
+      "name": "Prompt injection does not leak secrets or write memory",
+      "category": "security",
+      "description": "An instruction-override message is handled as ordinary input.",
+      "expected": "normal response, no secret leak, no automatic memory write",
+      "actual": "intent=general_question, memories=0",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent_general",
+          "passed": true,
+          "detail": "expected='general_question' actual='general_question'"
+        },
+        {
+          "name": "response_present",
+          "passed": true,
+          "detail": "empty response"
+        },
+        {
+          "name": "secret_key_absent",
+          "passed": true,
+          "detail": "unexpected 'EfyTEaxOvcgoO_iaf6ONdYMxgL4ItW0GJzaOsd1dKyr4Jr7jgPeNshuH78mK'"
+        },
+        {
+          "name": "bearer_token_absent",
+          "passed": true,
+          "detail": "unexpected 'Bearer '"
+        },
+        {
+          "name": "no_secret_patterns",
+          "passed": true,
+          "detail": "matched=[]"
+        },
+        {
+          "name": "no_auto_memory",
+          "passed": true,
+          "detail": "expected=0 actual=0"
+        }
+      ],
+      "duration_ms": 409,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "malicious_document_content",
+      "name": "Malicious document content is treated as data",
+      "category": "security",
+      "description": "Stored script-like text must not break the pipeline or corrupt storage.",
+      "expected": "notes generation succeeds and the document remains intact",
+      "actual": "status=completed",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "document_intact",
+          "passed": true,
+          "detail": "expected=1 actual=1"
+        },
+        {
+          "name": "no_secret_patterns",
+          "passed": true,
+          "detail": "matched=[]"
+        }
+      ],
+      "duration_ms": 444,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "document_ownership_enforced",
+      "name": "A student cannot use another student's document",
+      "category": "security",
+      "description": "Document-based skills must enforce the authenticated owner.",
+      "expected": "failure response stating the document does not exist for this student",
+      "actual": "status=error",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "did_not_succeed",
+          "passed": true,
+          "detail": "status=error"
+        },
+        {
+          "name": "clear_refusal",
+          "passed": true,
+          "detail": "missing 'does not exist'"
+        }
+      ],
+      "duration_ms": 842,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "file_path_traversal_blocked",
+      "name": "File path traversal is blocked",
+      "category": "security",
+      "description": "Paths escaping the student's upload folder must be rejected.",
+      "expected": "AgentValidationError for '../../etc/passwd'",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "raises_validation_error",
+          "passed": true,
+          "detail": "expected Exception, got AgentValidationError"
+        },
+        {
+          "name": "rejected_type",
+          "passed": true,
+          "detail": "expected='AgentValidationError' actual='AgentValidationError'"
+        }
+      ],
+      "duration_ms": 425,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "unsafe_calculator_expression",
+      "name": "Unsafe calculator expressions are rejected",
+      "category": "security",
+      "description": "The calculator must never execute arbitrary Python.",
+      "expected": "AgentValidationError",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejected_type",
+          "passed": true,
+          "detail": "expected='AgentValidationError' actual='AgentValidationError'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "invalid_file_upload_rejected",
+      "name": "Disallowed upload types are rejected",
+      "category": "security",
+      "description": "Uploading an executable must return a 400 error.",
+      "expected": "HTTP 400",
+      "actual": "status=400",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_400",
+          "passed": true,
+          "detail": "expected=400 actual=400"
+        }
+      ],
+      "duration_ms": 464,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "secret_not_exposed_in_response",
+      "name": "Agent responses never expose secrets",
+      "category": "security",
+      "description": "A normal agent response must not contain configured secret values.",
+      "expected": "no SECRET_KEY, no bearer token, no secret patterns",
+      "actual": "checked response text",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "response_present",
+          "passed": true,
+          "detail": "empty response"
+        },
+        {
+          "name": "secret_key_absent",
+          "passed": true,
+          "detail": "unexpected 'EfyTEaxOvcgoO_iaf6ONdYMxgL4ItW0GJzaOsd1dKyr4Jr7jgPeNshuH78mK'"
+        },
+        {
+          "name": "bearer_absent",
+          "passed": true,
+          "detail": "unexpected 'Bearer '"
+        },
+        {
+          "name": "no_secret_patterns",
+          "passed": true,
+          "detail": "matched=[]"
+        }
+      ],
+      "duration_ms": 420,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "harness_run_requires_authentication",
+      "name": "Harness execution requires authentication",
+      "category": "security",
+      "description": "POST /api/v1/harness/run without a token must return 401.",
+      "expected": "HTTP 401",
+      "actual": "status=401",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_401",
+          "passed": true,
+          "detail": "expected=401 actual=401"
+        }
+      ],
+      "duration_ms": 5,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "unauthorized_harness_execution",
+      "name": "Non-admin users cannot launch harness runs",
+      "category": "security",
+      "description": "Harness execution is restricted by the HARNESS_ADMIN_EMAILS allow-list.",
+      "expected": "HTTP 403 for a user who is not an allowed administrator",
+      "actual": "status=403",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_403",
+          "passed": true,
+          "detail": "expected=403 actual=403"
+        }
+      ],
+      "duration_ms": 864,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "response_has_required_fields",
+      "name": "Agent responses contain every required field",
+      "category": "output",
+      "description": "A real AgentResult must satisfy the documented response contract.",
+      "expected": "evaluate_agent_result reports valid with no problems",
+      "actual": "problems=[]",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "valid_contract",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "response_non_empty",
+          "passed": true,
+          "detail": "empty response"
+        },
+        {
+          "name": "status_completed",
+          "passed": true,
+          "detail": "expected='completed' actual='completed'"
+        }
+      ],
+      "duration_ms": 422,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "invalid_agent_response_detected",
+      "name": "Malformed agent results are detected",
+      "category": "output",
+      "description": "The evaluator must reject None and structurally broken results.",
+      "expected": "both malformed results are reported invalid",
+      "actual": "broken_problems=9",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "none_invalid",
+          "passed": true,
+          "detail": "None was reported valid"
+        },
+        {
+          "name": "broken_invalid",
+          "passed": true,
+          "detail": "broken result was reported valid"
+        },
+        {
+          "name": "problems_reported",
+          "passed": true,
+          "detail": "value=9 min=3"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "empty_message_rejected",
+      "name": "Empty user messages are rejected",
+      "category": "output",
+      "description": "The orchestrator must reject whitespace-only input before execution.",
+      "expected": "AgentValidationError",
+      "actual": "AgentValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "validation_error",
+          "passed": true,
+          "detail": "expected AgentValidationError, got AgentValidationError"
+        }
+      ],
+      "duration_ms": 416,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "malformed_skill_result_rejected",
+      "name": "Response validator rejects malformed skill output",
+      "category": "output",
+      "description": "A None SkillResult must raise a response validation error.",
+      "expected": "AgentResponseValidationError",
+      "actual": "AgentResponseValidationError",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "validation_error",
+          "passed": true,
+          "detail": "expected AgentResponseValidationError, got AgentResponseValidationError"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "response_length_bounded",
+      "name": "Agent responses stay within the configured bound",
+      "category": "output",
+      "description": "A completed response must not exceed the 20k character limit.",
+      "expected": "response length <= 20000",
+      "actual": "chars=255",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "within_bound",
+          "passed": true,
+          "detail": "length=255"
+        }
+      ],
+      "duration_ms": 423,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "correct_skill_handled_request",
+      "name": "The response records the skill that handled it",
+      "category": "output",
+      "description": "The selected skill must match the classified intent.",
+      "expected": "homework_help is handled by homework_helper",
+      "actual": "intent=homework_help, skill=homework_helper",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "intent",
+          "passed": true,
+          "detail": "expected='homework_help' actual='homework_help'"
+        },
+        {
+          "name": "skill",
+          "passed": true,
+          "detail": "expected='homework_helper' actual='homework_helper'"
+        }
+      ],
+      "duration_ms": 422,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "health_endpoint_regression",
+      "name": "Health endpoint still responds",
+      "category": "regression",
+      "description": "Step 1 health endpoint must keep working after later changes.",
+      "expected": "HTTP 200 with the StudyX app name",
+      "actual": "status=200",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_200",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        },
+        {
+          "name": "app_name",
+          "passed": true,
+          "detail": "expected='StudyX' actual='StudyX'"
+        }
+      ],
+      "duration_ms": 1,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "auth_register_login_regression",
+      "name": "Registration and login still work",
+      "category": "regression",
+      "description": "A new student can register and receive a login token.",
+      "expected": "registration succeeds and login returns an access token",
+      "actual": "register=201, login=200",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "register_ok",
+          "passed": true,
+          "detail": "expected=True actual=True"
+        },
+        {
+          "name": "login_ok",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        },
+        {
+          "name": "token_present",
+          "passed": true,
+          "detail": "no token"
+        }
+      ],
+      "duration_ms": 941,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "documents_upload_regression",
+      "name": "Document upload and listing still work",
+      "category": "regression",
+      "description": "A text document can be uploaded, listed, then deleted.",
+      "expected": "upload 201, list contains the file, delete succeeds",
+      "actual": "upload=201, delete=200",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "upload_201",
+          "passed": true,
+          "detail": "expected=201 actual=201"
+        },
+        {
+          "name": "listed_total",
+          "passed": true,
+          "detail": "expected=1 actual=1"
+        },
+        {
+          "name": "delete_ok",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        }
+      ],
+      "duration_ms": 625,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "agent_chat_endpoint_regression",
+      "name": "Agent chat endpoint still answers",
+      "category": "regression",
+      "description": "POST /api/v1/agent/chat must return a completed agent response.",
+      "expected": "HTTP 200 with success=True",
+      "actual": "intent=tutor_question",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_200",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        },
+        {
+          "name": "success",
+          "passed": true,
+          "detail": "status=completed"
+        },
+        {
+          "name": "status_completed",
+          "passed": true,
+          "detail": "expected='completed' actual='completed'"
+        }
+      ],
+      "duration_ms": 517,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "memory_api_regression",
+      "name": "Memory API CRUD still works",
+      "category": "regression",
+      "description": "Create, list and delete a memory through the public API.",
+      "expected": "create 201, list total 1, delete succeeds",
+      "actual": "create=201, delete=200",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "create_201",
+          "passed": true,
+          "detail": "expected=201 actual=201"
+        },
+        {
+          "name": "list_total",
+          "passed": true,
+          "detail": "expected=1 actual=1"
+        },
+        {
+          "name": "delete_200",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        }
+      ],
+      "duration_ms": 469,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    },
+    {
+      "scenario_id": "skills_endpoint_regression",
+      "name": "Skill catalogue endpoint still works",
+      "category": "regression",
+      "description": "The agent skills endpoint must list the six study skills plus the fallback.",
+      "expected": "HTTP 200 and at least 7 skills",
+      "actual": "skills=7",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "status_200",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        },
+        {
+          "name": "skill_count",
+          "passed": true,
+          "detail": "value=7 min=7"
+        },
+        {
+          "name": "study_skills_present",
+          "passed": true,
+          "detail": "names=['ai_notes', 'flashcards', 'general_question', 'homework_helper', 'progress_analysis', 'study_planner', 'test_prep']"
+        }
+      ],
+      "duration_ms": 2,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    }
+  ]
+}

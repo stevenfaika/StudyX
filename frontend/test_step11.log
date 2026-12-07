@@ -1,0 +1,127 @@
+﻿
+> studyx-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.8 [39m[90mD:/Trae/StudyX/frontend[39m
+
+ [32m✓[39m src/test/services-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+node.exe : [90mstderr[2m | src/test/app.test.tsx[2m > [22m[2mStudyX application shell[2m > [22m[2mrenders the 
+login screen for unauthenticated visitors
+At C:\Users\Steven\.local\lib\node-v22.14.0-win-x64\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...icated visitors:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/test/harness.test.tsx[2m > [22m[2mHarness dashboard[2m > [22m[2mrenders real metrics and 
+scenario details from the backend
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/test/harness.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1902[2mms[22m[39m
+   [33m[2m✓[22m[39m Harness dashboard[2m > [22mrenders real metrics and scenario details from the backend [33m610[2mms[22m[39m
+   [33m[2m✓[22m[39m Harness dashboard[2m > [22mstarts a run and shows the completed result [33m839[2mms[22m[39m
+ [32m✓[39m src/test/app.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 5956[2mms[22m[39m
+   [33m[2m✓[22m[39m StudyX application shell[2m > [22mrestores an authenticated session from the stored token [33m828[2mms[22m[39m
+   [33m[2m✓[22m[39m StudyX application shell[2m > [22mnavigates to every main page from the sidebar [33m2673[2mms[22m[39m
+   [33m[2m✓[22m[39m StudyX application shell[2m > [22mopens and closes the mobile navigation drawer [33m649[2mms[22m[39m
+   [33m[2m✓[22m[39m StudyX application shell[2m > [22mcollapses and expands the desktop sidebar [33m1149[2mms[22m[39m
+   [33m[2m✓[22m[39m StudyX application shell[2m > [22mshows a 404 page for unknown authenticated routes [33m448[2mms[22m[39m
+[90mstderr[2m | src/test/assistant.test.tsx[2m > [22m[2mAI Study Assistant[2m > [22m[2mprevents sending empty 
+messages
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/test/assistant.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 6988[2mms[22m[39m
+   [33m[2m✓[22m[39m AI Study Assistant[2m > [22mprevents sending empty messages [33m1308[2mms[22m[39m
+   [33m[2m✓[22m[39m AI Study Assistant[2m > [22msends a message and displays the agent response with metadata [33m2763[2mms[22m[39m
+   [33m[2m✓[22m[39m AI Study Assistant[2m > [22mshows an error bubble and a retry action when the agent fails [33m1162[2mms[22m[39m
+   [33m[2m✓[22m[39m AI Study Assistant[2m > [22mclears the conversation on request [33m1752[2mms[22m[39m
+[90mstderr[2m | src/test/login.test.tsx[2m > [22m[2mLogin and registration form[2m > [22m[2mvalidates required 
+fields and formats
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/test/dashboard.test.tsx[2m > [22m[2mDashboard[2m > [22m[2mshows real statistics returned 
+by the backend
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/test/dashboard.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 3561[2mms[22m[39m
+   [33m[2m✓[22m[39m Dashboard[2m > [22mshows real statistics returned by the backend [33m1434[2mms[22m[39m
+   [33m[2m✓[22m[39m Dashboard[2m > [22mshows a clear empty state when no study data exists [33m1265[2mms[22m[39m
+   [33m[2m✓[22m[39m Dashboard[2m > [22msurfaces a non-blocking warning when a dashboard source fails [33m858[2mms[22m[39m
+ [32m✓[39m src/test/login.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 7877[2mms[22m[39m
+   [33m[2m✓[22m[39m Login and registration form[2m > [22mvalidates required fields and formats [33m1999[2mms[22m[39m
+   [33m[2m✓[22m[39m Login and registration form[2m > [22msigns in with valid credentials and leaves the auth page [33m1901[2mms[22m[39m
+   [33m[2m✓[22m[39m Login and registration form[2m > [22mshows the backend error message when authentication fails [33m1628[2mms[22m[39m
+   [33m[2m✓[22m[39m Login and registration form[2m > [22mvalidates registration confirmation passwords [33m2344[2mms[22m[39m
+[90mstderr[2m | src/test/quiz.test.tsx[2m > [22m[2mTest preparation[2m > [22m[2manswers multiple-choice and 
+true/false questions, submits, and shows the score
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/test/quiz.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 3800[2mms[22m[39m
+   [33m[2m✓[22m[39m Test preparation[2m > [22manswers multiple-choice and true/false questions, submits, and shows the score [33m2553[2mms[22m[39m
+   [33m[2m✓[22m[39m Test preparation[2m > [22mrenders quiz history from the backend [33m459[2mms[22m[39m
+   [33m[2m✓[22m[39m Test preparation[2m > [22mvalidates that a quiz generation request has material or a topic [33m784[2mms[22m[39m
+[90mstderr[2m | src/test/flashcards.test.tsx[2m > [22m[2mFlashcards[2m > [22m[2mopens a set, flips cards, 
+navigates, and records a review
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/test/documents.test.tsx[2m > [22m[2mMy Documents[2m > [22m[2mshows an empty state and the 
+supported upload types
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/test/documents.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2624[2mms[22m[39m
+   [33m[2m✓[22m[39m My Documents[2m > [22mshows an empty state and the supported upload types [33m1015[2mms[22m[39m
+   [33m[2m✓[22m[39m My Documents[2m > [22mrejects unsupported file types before calling the API [33m485[2mms[22m[39m
+   [33m[2m✓[22m[39m My Documents[2m > [22mfilters the loaded documents with the search box [33m884[2mms[22m[39m
+ [32m✓[39m src/test/flashcards.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 3126[2mms[22m[39m
+   [33m[2m✓[22m[39m Flashcards[2m > [22mopens a set, flips cards, navigates, and records a review [33m2104[2mms[22m[39m
+   [33m[2m✓[22m[39m Flashcards[2m > [22mvalidates the flashcard generation form [33m824[2mms[22m[39m
+ [32m✓[39m src/test/api-errors.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m   Start at [22m 16:37:46
+[2m   Duration [22m 187.28s[2m (transform 5.43s, setup 80.82s, collect 177.75s, tests 35.90s, environment 185.03s, prepare 20.84s)[22m
+

@@ -1,0 +1,26 @@
+﻿[PASS] health endpoint
+[PASS] register student a — status=201
+[PASS] login student a — status=200
+[PASS] register student b — status=201
+[PASS] login student b — status=200
+[PASS] personalization defaults to enabled
+[PASS] add a study preference — status=201
+[PASS] agent uses the relevant memory — memories_used=1 personalization=True
+[PASS] disable personalization
+[PASS] disabled personalization injects no memories — memories_used=0
+[PASS] re-enable personalization
+[PASS] list saved memories — total=1
+[PASS] edit a memory
+[PASS] duplicate memory rejected — status=409
+[PASS] secret-like content rejected — status=400
+[PASS] instruction-override memory rejected — status=400
+[PASS] student B sees no memories of A
+[PASS] student B cannot modify A's memory
+[PASS] student B cannot delete A's memory
+[PASS] delete own memory — status=200
+[PASS] clear requires confirmation — status=400
+[PASS] clear all memories — deleted=2
+[PASS] memories are gone after clearing
+[PASS] memory API requires authentication — status=401
+
+SUMMARY: 24 passed, 0 failed, 24 checks

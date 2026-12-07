@@ -1,0 +1,5 @@
+﻿GET /api/documents               status=200 min=  21.2 median=  41.3 mean=  52.7 max= 114.2
+GET /api/progress/dashboard      status=200 min=  24.9 median=  34.3 mean=  44.8 max=  91.5
+GET /api/notes                   status=200 min=  17.6 median=  28.9 mean=  25.9 max=  31.7
+GET /api/flashcards/sets         status=200 min=  15.6 median=  30.8 mean=  27.4 max=  38.0
+GET /api/planner/week            status=200 min=  34.9 median=  45.2 mean=  43.2 max=  49.9

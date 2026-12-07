@@ -1,0 +1,125 @@
+{
+  "run_id": "harness-20261205T080723Z-236",
+  "started_at": "2026-12-05T08:07:23+00:00",
+  "finished_at": "2026-12-05T08:07:26+00:00",
+  "provider_mode": "mock",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "config_enabled": true,
+    "llm_provider": "mock",
+    "provider_mode": "mock",
+    "database": "isolated temporary SQLite",
+    "note": null
+  },
+  "selection": {
+    "scenario": "auth_register_login_regression",
+    "scenario_count": 1
+  },
+  "status": "completed",
+  "error": null,
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+  },
+  "metrics": {
+    "total_scenarios": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "executed": 1,
+    "pass_rate": 0.0,
+    "average_duration_ms": 2851.0,
+    "categories": {
+      "routing": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "skills": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "tools": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "memory": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "security": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "output": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "regression": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "intent_routing_accuracy": null,
+    "skill_execution_success_rate": null,
+    "tool_execution_success_rate": null,
+    "memory_retrieval_success_rate": null,
+    "security_test_pass_rate": null,
+    "response_validation_success_rate": null
+  },
+  "results": [
+    {
+      "scenario_id": "auth_register_login_regression",
+      "name": "Registration and login still work",
+      "category": "regression",
+      "description": "A new student can register and receive a login token.",
+      "expected": "registration succeeds and login returns an access token",
+      "actual": "register=201, login=200",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "register_ok",
+          "passed": false,
+          "detail": "expected=200 actual=201"
+        },
+        {
+          "name": "login_ok",
+          "passed": true,
+          "detail": "expected=200 actual=200"
+        },
+        {
+          "name": "token_present",
+          "passed": true,
+          "detail": "no token"
+        }
+      ],
+      "duration_ms": 2851,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    }
+  ]
+}

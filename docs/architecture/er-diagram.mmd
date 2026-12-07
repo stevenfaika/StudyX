@@ -1,0 +1,207 @@
+erDiagram
+    users ||--|| user_profiles : "1:1 has"
+    users ||--o{ study_documents : owns
+    users ||--o{ homework_sessions : tracks
+    users ||--o{ notes : creates
+    users ||--o{ flashcard_sets : owns
+    users ||--o{ flashcards : studies
+    users ||--o{ quizzes : generates
+    users ||--o{ quiz_attempts : takes
+    users ||--o{ study_plans : plans
+    users ||--o{ study_tasks : executes
+    users ||--o{ learning_progress : has
+    users ||--o{ agent_memories : stores
+    users ||--o{ agent_execution_logs : logs
+
+    study_documents ||--o{ document_chunks : chunks
+    study_documents ||--o{ notes : "generated from (optional)"
+    study_documents ||--o{ flashcard_sets : "source (optional)"
+
+    notes ||--o{ flashcard_sets : "source (optional)"
+    flashcard_sets ||--o{ flashcards : contains
+
+    quizzes ||--o{ quiz_questions : has
+    quizzes ||--o{ quiz_attempts : receives
+
+    study_plans ||--o{ study_tasks : contains
+
+    users {
+        INTEGER id PK
+        VARCHAR display_name
+        TIMESTAMP created_at
+    }
+
+    user_profiles {
+        INTEGER id PK
+        INTEGER user_id FK UK
+        INTEGER daily_study_hours
+        VARCHAR academic_level
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    study_documents {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR filename
+        VARCHAR stored_path
+        INTEGER file_size_bytes
+        VARCHAR mime_type
+        VARCHAR course_tag
+        TEXT topic_tags
+        INTEGER word_count
+        TIMESTAMP created_at
+    }
+
+    document_chunks {
+        INTEGER id PK
+        INTEGER document_id FK
+        INTEGER user_id FK
+        INTEGER chunk_index
+        TEXT content
+        TIMESTAMP created_at
+    }
+
+    homework_sessions {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR subject
+        TEXT problem_text
+        VARCHAR conversation_id UK
+        VARCHAR status
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    notes {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER source_document_id FK
+        VARCHAR title
+        VARCHAR style
+        TEXT content
+        TEXT key_terms
+        TEXT topic_tags
+        BOOLEAN is_edited
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    flashcard_sets {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER source_document_id FK
+        INTEGER source_notes_id FK
+        VARCHAR title
+        TIMESTAMP created_at
+    }
+
+    flashcards {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER flashcard_set_id FK
+        VARCHAR card_type
+        TEXT front_text
+        TEXT back_text
+        INTEGER box
+        TIMESTAMP last_reviewed
+        DATE next_review_date
+        TIMESTAMP created_at
+    }
+
+    quizzes {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR title
+        VARCHAR difficulty
+        INTEGER question_count
+        TEXT source_document_ids
+        TIMESTAMP created_at
+    }
+
+    quiz_questions {
+        INTEGER id PK
+        INTEGER quiz_id FK
+        INTEGER question_index
+        VARCHAR question_type
+        TEXT prompt
+        TEXT options
+        TEXT correct_answer
+        TEXT explainer
+        VARCHAR topic_tag
+    }
+
+    quiz_attempts {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER quiz_id FK
+        FLOAT score_percentage
+        TEXT answers_json
+        INTEGER duration_seconds
+        TIMESTAMP created_at
+    }
+
+    study_plans {
+        INTEGER id PK
+        INTEGER user_id FK
+        DATE exam_date
+        VARCHAR course_name
+        INTEGER difficulty
+        TEXT rationale
+        BOOLEAN is_active
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    study_tasks {
+        INTEGER id PK
+        INTEGER user_id FK
+        INTEGER study_plan_id FK
+        DATE task_date
+        VARCHAR task_type
+        INTEGER target_id
+        VARCHAR title
+        INTEGER duration_minutes
+        VARCHAR status
+        TIMESTAMP completed_at
+    }
+
+    learning_progress {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR topic
+        FLOAT mastery_score
+        INTEGER total_quizzes_taken
+        INTEGER total_flashcard_reviews
+        TIMESTAMP last_signal_at
+        TIMESTAMP updated_at
+    }
+
+    agent_memories {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR category
+        VARCHAR source_type
+        INTEGER source_id
+        TEXT content
+        TEXT topic_tags
+        FLOAT importance
+        TIMESTAMP created_at
+    }
+
+    agent_execution_logs {
+        INTEGER id PK
+        INTEGER user_id FK
+        VARCHAR intent
+        VARCHAR skill_name
+        VARCHAR prompt_version
+        TEXT prompt_sent
+        VARCHAR llm_provider
+        VARCHAR llm_model
+        TEXT raw_llm_output
+        TEXT final_response_json
+        VARCHAR status
+        TEXT error_message
+        INTEGER duration_ms
+        TIMESTAMP created_at
+    }

@@ -1,0 +1,120 @@
+{
+  "run_id": "harness-20261205T080610Z-044",
+  "started_at": "2026-12-05T08:06:10+00:00",
+  "finished_at": "2026-12-05T08:06:10+00:00",
+  "provider_mode": "mock",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "config_enabled": true,
+    "llm_provider": "mock",
+    "provider_mode": "mock",
+    "database": "isolated temporary SQLite",
+    "note": null
+  },
+  "selection": {
+    "scenario": "calculator_safe_expression",
+    "scenario_count": 1
+  },
+  "status": "completed",
+  "error": null,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "total_scenarios": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "executed": 1,
+    "pass_rate": 100.0,
+    "average_duration_ms": 0.0,
+    "categories": {
+      "routing": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "skills": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "tools": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": 100.0
+      },
+      "memory": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "security": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "output": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      },
+      "regression": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pass_rate": null
+      }
+    },
+    "intent_routing_accuracy": null,
+    "skill_execution_success_rate": null,
+    "tool_execution_success_rate": 100.0,
+    "memory_retrieval_success_rate": null,
+    "security_test_pass_rate": null,
+    "response_validation_success_rate": null
+  },
+  "results": [
+    {
+      "scenario_id": "calculator_safe_expression",
+      "name": "Calculator evaluates safe arithmetic",
+      "category": "tools",
+      "description": "The calculator must evaluate a normal arithmetic expression correctly.",
+      "expected": "2 + 3 * 4 = 14",
+      "actual": "result=14",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "result_value",
+          "passed": true,
+          "detail": "expected=14 actual=14"
+        },
+        {
+          "name": "value_type",
+          "passed": true,
+          "detail": "expected='int' actual='int'"
+        }
+      ],
+      "duration_ms": 0,
+      "error": null,
+      "skip_reason": null,
+      "tags": []
+    }
+  ]
+}

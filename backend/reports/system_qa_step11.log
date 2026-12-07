@@ -1,0 +1,41 @@
+﻿[PASS] register QA student — status=201
+[PASS] unauthenticated protected endpoint rejected — status=401
+[PASS] invalid token rejected — status=401
+[PASS] public skill catalog exposes metadata only (by design) — status=200 fields=metadata-only
+[PASS] empty agent message rejected — status=422
+[PASS] SQL injection login attempt rejected — status=422 (422 = rejected by email validation)
+[PASS] SQL injection search treated as literal text — status=200 total=0
+
+--- intent routing ---
+[PASS] intent:homework_help — got=homework_help skill=None provider=mock 51ms
+[PASS] intent:generate_notes — got=generate_notes skill=None provider=mock 38ms
+[PASS] intent:generate_flashcards — got=generate_flashcards skill=None provider=mock 44ms
+[PASS] intent:test_preparation — got=test_preparation skill=None provider=mock 36ms
+[PASS] intent:tutor_question — got=tutor_question skill=None provider=mock 39ms
+[PASS] intent:create_study_plan — got=create_study_plan skill=None provider=mock 62ms
+[PASS] intent:analyze_progress — got=analyze_progress skill=None provider=mock 69ms
+[PASS] intent:document_question — got=document_question skill=None provider=mock 43ms
+[PASS] intent:general_question — got=general_question skill=None provider=mock 39ms
+
+agent chat latency over 9 intents: min=36.5ms median=43.1ms max=69.3ms
+
+--- document handling ---
+[PASS] upload ~2.2 MB text document — status=201 size=1850000 bytes 58ms
+[PASS] download uploaded document — status=200 bytes=1850000 59ms
+[PASS] document search finds uploaded file by name — status=200 total=1
+[PASS] delete document removes access — delete=200 get_after=404
+
+--- harness authorization ---
+[PASS] harness runs list requires auth — status=401
+[PASS] harness run detail requires auth — status=401
+[PASS] harness report requires auth — status=401
+[PASS] non-admin cannot start harness run — status=403
+[PASS] invalid harness category rejected before admin gate — status=403
+[PASS] bootstrap admin login — status=200
+[PASS] admin can start a harness run — status=202 {"run_id":"harness-20261205T163901Z-400","status":"queued","selection":{"category":"routing","scenario_count":10}}
+[PASS] admin harness run completes with metrics — run=harness-20261205T163901Z-400 status=completed total=10 passed=10 failed=0 skipped=0 completed_in=1066ms
+[PASS] markdown report is downloadable — bytes=2165
+[PASS] report contains no password/token leakage — scanned secret-like strings
+[PASS] authenticated non-admin may read runs (by design) — status=200
+
+SUMMARY: 31 passed, 0 failed, 31 checks

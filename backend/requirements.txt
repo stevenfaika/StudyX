@@ -1,0 +1,31 @@
+# ====== FastAPI ======
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+
+# ====== Database ======
+SQLAlchemy==2.0.36
+aiosqlite==0.20.0
+
+# ====== Validation ======
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# ====== Auth ======
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.0
+
+# ====== Config ======
+python-dotenv==1.0.1
+
+# ====== Testing ======
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx==0.27.2
+
+# ====== Utils ======
+python-json-logger==2.0.7
+
+# ====== Agent tools ======
+# PDF text extraction for PDFReaderTool / DocumentSearchTool.
+pymupdf==2.1

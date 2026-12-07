@@ -1,0 +1,36 @@
+# Render Blueprint for the StudyX API (FastAPI + SQLite).
+# In Render: New → Blueprint → connect this repository.
+#
+# Notes:
+# - FRONTEND_ORIGINS must be set to the deployed frontend origin, e.g.
+#   https://your-site.netlify.app (comma-separated, no trailing slash).
+# - The free plan uses an ephemeral filesystem: `data/` and `uploads/` are reset
+#   on every deploy. Use a paid persistent disk or an external database if the
+#   data must survive redeploys.
+# - Keep a single instance: SQLite does not support multiple concurrent writers.
+services:
+  - type: web
+    name: studyx-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./data/studyx.db
+      - key: LLM_PROVIDER
+        value: mock
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: HARNESS_ENABLED
+        value: "true"
+      - key: HARNESS_ADMIN_EMAILS
+        sync: false

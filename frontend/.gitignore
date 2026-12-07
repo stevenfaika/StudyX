@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.*.local
+.env.production
+.env.production.local
+coverage
+*.local
+.DS_Store
+npm-debug.log*

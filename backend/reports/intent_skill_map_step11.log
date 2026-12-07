@@ -1,0 +1,14 @@
+﻿message                                              intent                 selected_skill           provider  ok
+------------------------------------------------------------------------------------------------------------------------
+Solve 2x + 3 = 11 step by step.                      homework_help          homework_helper          mock      True
+Generate notes for my biology lecture.               generate_notes         ai_notes                 mock      False
+Create flashcards for cell biology.                  generate_flashcards    flashcards               mock      False
+Give me a practice test on algebra.                  test_preparation       test_prep                mock      False
+Explain why the sky is blue.                         tutor_question         general_question         mock      True
+Create a study plan for my math exam.                create_study_plan      study_planner            mock      True
+How am I doing with my progress?                     analyze_progress       progress_analysis        mock      True
+According to the document, what is photosynthesis?   document_question      general_question         mock      True
+Hello there, who are you?                            general_question       general_question         mock      True
+xqzv plorb                                           general_question       general_question         mock      True
+
+response fields: ['execution_time_ms', 'intent', 'memories_used', 'personalization_enabled', 'provider', 'request_id', 'response', 'selected_skill', 'status', 'success', 'tools_used', 'warnings']
